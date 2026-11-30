@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teen Road Data, Qatar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: serious newsroom data story, careful about what the numbers can and cannot say.
+   IDEA: a printed newspaper feature page, with the newspaper graphics desk's charts.
+   PICTURE: two 100-square grids: 39 of 100 vs 4 of 100 squares in burgundy.
+   COLOUR and TYPE: white newsprint, navy ink #1F2A44, burgundy #8B1E3F for injury/death, greys; Libre Franklin + Source Serif 4.
+   LAYOUT: masthead, hero headline + grid picture, 680px story column with full-width chart figures, then sections. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10151f);--ink:light-dark(#1F2A44,#e7ebf2);--mute:light-dark(#5b6478,#9aa3b5);
+--line:light-dark(#dde1e8,#2a3242);--soft:light-dark(#f3f4f7,#171d2a);--red:light-dark(#8B1E3F,#d9567c);
+--grey:light-dark(#C9CED6,#4a5366);--slate:light-dark(#6B7280,#a3abba)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3,.sans,nav,figcaption,.tip,table,.btn{font-family:"Libre Franklin",Arial,sans-serif}
+a{color:var(--red)}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.col{max-width:680px;margin:0 auto}
+header.mast{border-bottom:3px solid var(--ink)}
+.mast .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 20px;padding-block:14px}
+.brand{font:800 20px/1 "Libre Franklin",sans-serif;letter-spacing:-.01em}
+.brand span{color:var(--red)}
+.meta{font:500 13px/1.3 "Libre Franklin",sans-serif;color:var(--mute)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px 22px;overflow-x:auto;white-space:nowrap}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;padding:12px 0;border-bottom:2px solid transparent}
+nav a:hover,nav a:focus-visible{border-color:var(--red);outline:none}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(28px,5vw,60px)}
+.kicker{font:700 14px "Libre Franklin",sans-serif;color:var(--red);margin:0 0 10px}
+h1{font-size:clamp(31px,4.2vw,50px);line-height:1.06;font-weight:800;letter-spacing:-.015em;margin:0 0 16px;text-wrap:balance}
+.dek{font-size:clamp(18px,1.7vw,21px);line-height:1.45;color:var(--mute);margin:0 0 18px}
+.byline{font:500 14px/1.5 "Libre Franklin",sans-serif;border-top:1px solid var(--line);padding-top:12px}
+.byline b{font-weight:800}
+.grids{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2.5vw,28px)}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
+.grid i{aspect-ratio:1;background:var(--grey);border-radius:1px}
+.grid i.on{background:var(--red)}
+.gl{font:800 clamp(30px,4vw,46px)/1 "Libre Franklin",sans-serif;margin:12px 0 4px}
+.gl.r{color:var(--red)}
+.gs{font:500 14px/1.35 "Libre Franklin",sans-serif;color:var(--mute)}
+.gnote{grid-column:1/-1;font:500 13px/1.4 "Libre Franklin",sans-serif;color:var(--mute);margin:4px 0 0}
+article p{margin:0 0 1.05em}
+article h2,.sec h2{font-size:clamp(24px,2.6vw,30px);line-height:1.15;margin:1.6em 0 .55em;font-weight:800;text-wrap:balance}
+blockquote{margin:1.3em 0;padding:0 0 0 18px;border-left:3px solid var(--red);font-style:italic;font-size:19px}
+blockquote cite{display:block;font:700 14px "Libre Franklin",sans-serif;font-style:normal;color:var(--mute);margin-top:6px}
+figure{margin:2em 0;padding:20px 0 0;border-top:2px solid var(--ink)}
+figure h3{font-size:19px;line-height:1.25;margin:0 0 4px;font-weight:800}
+.sub{font:500 14px "Libre Franklin",sans-serif;color:var(--mute);margin:0 0 16px}
+figcaption{font-size:13.5px;line-height:1.5;color:var(--mute);margin-top:14px}
+figcaption b{color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font:500 13px "Libre Franklin",sans-serif;margin-bottom:12px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.srow{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center;margin-bottom:10px;font:500 14px "Libre Franklin",sans-serif}
+.stack{display:flex;height:46px;cursor:pointer}
+.stack div{display:flex;align-items:center;padding:0 10px;font-weight:700;white-space:nowrap;overflow:hidden;transition:filter .15s}
+.stack div:hover,.stack div:focus{filter:brightness(1.12);outline:2px solid var(--ink);outline-offset:-2px}
+.hbar{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:center;margin-bottom:12px;font:500 14px "Libre Franklin",sans-serif}
+.hbar .b{height:38px;background:var(--red);cursor:pointer;min-width:3px}
+.hbar .b:hover,.hbar .b:focus{outline:2px solid var(--ink);outline-offset:2px}
+.hbar .v{display:flex;align-items:center;gap:10px}
+.hbar em{font-style:normal;font-weight:700;white-space:nowrap}
+.fig{position:relative;height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.45;padding:8px 11px;border-radius:3px;opacity:0;transition:opacity .12s;z-index:3;max-width:240px}
+.tip.show{opacity:1}
+.hint{font:500 12.5px "Libre Franklin",sans-serif;color:var(--red);margin:0 0 8px}
+.sec{border-top:1px solid var(--line);padding-block:clamp(28px,4vw,56px)}
+.sec.alt{background:var(--soft)}
+video{width:100%;display:block;background:#000;border-radius:2px}
+.qs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
+.card{border-top:3px solid var(--red);padding-top:12px}
+.card h3{margin:0 0 2px;font-size:18px}
+.card .r{font:500 13px "Libre Franklin",sans-serif;color:var(--mute);margin:0 0 8px}
+.card ol{margin:0;padding-left:22px;font-size:15px}.card li::marker{font:700 13px "Libre Franklin",sans-serif;color:var(--red)}
+.card li{margin-bottom:4px}
+ol.diary{counter-reset:s;list-style:none;padding:0;margin:0}
+ol.diary li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid var(--line)}
+ol.diary li::before{content:counter(s);font:800 22px/1 "Libre Franklin",sans-serif;color:var(--red)}
+ol.diary h3{margin:0 0 4px;font-size:17px}
+ol.diary p{margin:0;font-size:16px}ol.diary p.who{font:600 13px "Libre Franklin",sans-serif;color:var(--red);margin-top:6px}
+.tool{font:600 12px "Libre Franklin",sans-serif;background:var(--bg);border:1px solid var(--line);padding:1px 7px;border-radius:20px;white-space:nowrap;margin-left:4px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:800;border-bottom:2px solid var(--ink)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.todo{color:var(--red);font-style:italic}
+.refs p{padding-left:2em;text-indent:-2em;margin:0 0 .9em;overflow-wrap:anywhere}
+.files{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;border-radius:2px}
+.btn:hover,.btn:focus-visible{background:var(--ink);color:var(--bg);outline:none}
+footer{border-top:3px solid var(--ink);padding:22px 0 40px;font:500 13px/1.5 "Libre Franklin",sans-serif;color:var(--mute)}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.qs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){body{font-size:16.5px}.srow{grid-template-columns:minmax(0,1fr);gap:4px}.hbar{grid-template-columns:86px minmax(0,1fr)}
+table{font-size:13px}.stk thead{display:none}.stk tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stk td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stk td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:700}.stk td:empty{display:none}}
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap"><div class="brand">DCMP 3020 <span>Data Desk</span></div><div class="meta">Data Journalism group project · UDST · Fall 2026</div></div></header>
+<nav aria-label="Sections"><div class="wrap">
+<a href="#story">Story</a><a href="#interviews">Interviews</a><a href="#diary">Data diary</a><a href="#data">Data &amp; files</a><a href="#team">Team &amp; tools</a><a href="#references">References</a>
+</div></nav>
+
+<main>
+<div class="wrap hero" id="top">
+  <div>
+    <p class="kicker">Road safety · Qatar traffic data 2020–2024</p>
+    <h1>Injury and Death Categories Make Up 38.8% of Classified Totals Linked to Ages 16–17 in Qatar</h1>
+    <p class="dek">A small group in Qatar's accident records shows a far higher share of injury and death classifications than every other age group. The data cannot yet say why.</p>
+    <p class="byline">By <b>Heba Abdrabbo, Malak Alawam, Ayah El Shoubaki and Lara Alsayed</b></p>
+  </div>
+  <div class="grids" role="img" aria-label="Two grids of 100 squares. Ages 16 to 17: about 39 of every 100 classified totals were injury or death. All other ages: about 4 of every 100.">
+    <div><div class="grid" id="g1"></div><div class="gl r">38.8%</div><div class="gs">Ages 16–17<br>78 of 201 classified totals</div></div>
+    <div><div class="grid" id="g2"></div><div class="gl">4.45%</div><div class="gs">All other estimated ages<br>8,532 of 191,867</div></div>
+    <p class="gnote">Each grid is 100 classified TOTAL values in 2024; burgundy squares are injury or death classifications (rounded to whole squares).</p>
+  </div>
+</div>
+
+<article class="wrap" id="story"><div class="col">
+<p>Traffic data from Qatar for 2024 show that injury and death classifications made up 38.8% of the classified totals linked to people with an estimated age of 16 or 17. For all other estimated ages, the figure was 4.45%. The difference does not mean that teenagers were involved in more accidents than others, or that they were more personally at risk.</p>
+<p>The pattern is worth reporting because it is not a one-year blip. It appears in every year from 2020 to 2024, yet the public records cannot explain it.</p>
+<p>The dataset's TOTAL field is recorded under four severity classes: SIMPLE, LIGHT INJURY, HEAVY INJURY and DEATH INJURY. In 2024, 78 of the 201 classified values linked to ages 16–17 fell into the injury and death classes: 71 light injuries, five heavy injuries and two death injuries. The remaining 123 were simple accidents. For all other estimated ages, 8,532 of 191,867 classified values were injury or death classifications.</p>
+
+<figure id="chart1">
+  <h3>In 2024, nearly 4 in 10 classified totals linked to 16–17 year olds were injuries or deaths</h3>
+  <p class="sub">Share of classified TOTAL by severity, 2024 (%)</p>
+  <p class="hint">Hover or tap a bar for the underlying numbers.</p>
+  <div class="legend"><span style="--c:var(--red)">Injury and death</span><span style="--c:var(--grey)">Simple accidents</span></div>
+  <div style="position:relative" id="c1"><div class="tip" id="t1"></div></div>
+  <figcaption><b>Chart 1.</b> In 2024, injury and death classifications made up 38.81% of classified TOTAL values linked to people with an estimated age of 16–17 (78 of 201), compared with 4.45% for all other estimated ages (8,532 of 191,867). Values are sums of the TOTAL field, not counts of people. Source: Ministry of Interior (n.d.); team analysis.</figcaption>
+</figure>
+
+<p>The share for 16–17 year olds rose every year, from 30.7% in 2020 to a peak of 40.7% in 2023, before easing to 38.8% in 2024. For all other ages it stayed between 3.7% and 4.8%.</p>
+
+<figure id="chart2">
+  <h3>The injury and death share for 16–17 year olds rose from 30.7% to 40.7% before easing in 2024</h3>
+  <p class="sub">Injury and death classifications as a share of classified TOTAL, 2020–2024 (%)</p>
+  <p class="hint">Interactive: hover or tap any year to compare both groups.</p>
+  <div class="legend"><span style="--c:var(--red)">Ages 16–17</span><span style="--c:var(--slate)">All other estimated ages</span></div>
+  <div class="fig" id="c2"><svg id="s2" aria-label="Line chart of injury and death share by year"></svg><div class="tip" id="t2"></div></div>
+  <figcaption><b>Chart 2.</b> Among classified TOTAL values linked to people with an estimated age of 16–17, the injury and death share rose from 30.69% in 2020 to 40.71% in 2023, then fell to 38.81% in 2024. For all other estimated ages it ranged between 3.68% and 4.78%. The 16–17 group is small (189 to 293 classified values a year), so single-year changes can be volatile. Source: Ministry of Interior (n.d.); team analysis.</figcaption>
+</figure>
+
+<p>Most were at the lower end of the scale. Of the 426 injury and death classifications linked to ages 16–17, 361 were light injuries, 41 were heavy injuries and 24 were death injuries.</p>
+
+<figure id="chart3">
+  <h3>Light injuries make up 361 of the 426 injury and death classifications linked to 16–17 year olds</h3>
+  <p class="sub">Classified TOTAL by severity, ages 16–17, 2020–2024</p>
+  <p class="hint">Hover or tap a bar for its share of the 426.</p>
+  <div style="position:relative" id="c3"><div class="tip" id="t3"></div></div>
+  <figcaption><b>Chart 3.</b> Of 426 injury and death classifications linked to people with an estimated age of 16–17 between 2020 and 2024, 361 (84.7%) were light injuries, 41 (9.6%) heavy injuries and 24 (5.6%) death injuries. The chart shows recorded severity, not its cause. Source: Ministry of Interior (n.d.); team analysis.</figcaption>
+</figure>
+
+<h2>What people told us</h2>
+<p>Fatima Mohamed, a student, blamed distraction and poor knowledge of traffic rules, and called for more driving tests.</p>
+<blockquote>“People can get distracted by using the phone.”<cite>(F. Mohamed, personal communication, November 26, 2026)</cite></blockquote>
+<p>Aldana Ahmed, also a student, described risky habits among young people and called for more education.</p>
+<blockquote>“There's a lot of speeding, sudden lane changes, and a higher use of phones.”<cite>(A. Ahmed, personal communication, November 27, 2026)</cite></blockquote>
+<p>Reem Mohamed, speaking as a parent, said the responsibility is shared: “I believe it is society's responsibility to educate those kids about road safety, and of course the parents play a bigger role in that” (R. Mohamed, personal communication, November 27, 2026). Aldana said the effects reach far beyond the road: “I think it creates a lot of trauma, and maybe financial difficulties as well for the family” (A. Ahmed, personal communication, November 27, 2026). Their views point to social concerns, but they do not explain the figures.</p>
+
+<h2>What the numbers cannot tell us</h2>
+<p>The percentages use SUM(TOTAL), not counts of injured or dead people. The 1,188 classified values linked to ages 16–17 make up just 0.14% of the 850,723 classified values with an estimated age, so a small number of records can move the percentage.</p>
+<p>With no driver counts or road-exposure figures, the dataset cannot compare risk between age groups. Age was calculated by subtracting birth year from accident year, so it may be up to one year too high. Birth-year values of 0 and 1 were treated as unusable and removed; their meaning is not documented. In the 2020–2024 traffic data, they account for 319,008 of 1,169,988 SUM(TOTAL) values (27.27%).</p>
+<p>The birth year belongs to the person recorded as the accident perpetrator, but the data do not show whether that person held a driving licence. The figures cannot explain the gap or show that 16–17 year olds caused more crashes (Ministry of Interior, n.d.).</p>
+</div></article>
+
+<section class="sec alt" id="interviews"><div class="wrap">
+  <div class="col">
+  <h2 style="margin-top:0">The interviews</h2>
+  <p>Three original on-camera interviews were recorded for this story. Each interviewee answered a set of questions about road safety among teenagers in Qatar.</p>
+  <video controls preload="metadata" poster="media/poster.jpg" src="media/interview.mp4"></video>
+  <p class="sans" style="font-size:13px;color:var(--mute);margin-top:8px">Video: Road Safety Among Teenagers in Qatar: The Hidden Impact of Traffic Accidents (5 min 25 s). Original interviews recorded by the group.</p>
+  </div>
+  <div class="qs">
+    <div class="card"><h3>Fatima Mohamed</h3><p class="r">Student · Interviewed November 26, 2026</p><ol><li value="1">What are the main causes of traffic accidents in Qatar?</li><li value="2">Why are teenagers aged 16–17 particularly vulnerable to traffic accidents?</li><li value="3">What do you think about the statistic that injury and death classifications account for 38.8% of accident totals linked to 16–17-year-olds?</li><li value="4">What measures could help reduce these accidents in Qatar?</li></ol></div>
+    <div class="card"><h3>Reem Mohamed</h3><p class="r">Parent · Interviewed November 27, 2026</p><ol><li value="1">As a parent, how concerned are you about road safety for teenagers in Qatar?</li><li value="2">Do you think parents have a responsibility to educate their children about road safety?</li><li value="4">What message would you give to parents of young drivers?</li></ol></div>
+    <div class="card"><h3>Aldana Ahmed</h3><p class="r">Student · Interviewed November 27, 2026</p><ol><li value="1">Have you noticed any dangerous driving behaviours among young people in Qatar?</li><li value="2">Do you think road safety awareness among young people in Qatar is sufficient?</li><li value="3">How do traffic accidents affect families and society?</li><li value="4">What changes would you like to see to improve road safety in Qatar?</li><li value="5">Do you think it's fair to have the driving licence starting from 18? Or is it too young?</li></ol></div>
+  </div>
+  <p class="sans" style="font-size:13px;color:var(--mute);margin-top:18px">Full names, positions and contact details of interviewees are provided in a separate submission document, as required by the brief.</p>
+</div></section>
+
+<section class="sec" id="diary"><div class="wrap"><div class="col">
+  <h2 style="margin-top:0">Data diary: how we did this story</h2>
+  <p>Every step from the raw download to the published story, with the tools used and the team member who led each stage.</p>
+  <ol class="diary">
+    <li><div><h3>Chose the dataset <span class="tool">State of Qatar Open Data</span></h3><p>We used the Ministry of Interior's Accident dataset from the State of Qatar Open Data portal. The downloaded snapshot has 1,000,500 rows and 16 fields covering 2020–2025, including accident year, severity, the birth year of the person recorded as perpetrator, and a TOTAL field (State of Qatar Open Data, n.d.).</p><p class="who">Led by Heba</p></div></li>
+    <li><div><h3>Kept the original untouched <span class="tool">Microsoft Excel</span></h3><p>The original workbook was saved separately and never edited. All cleaning happened in a copy, Accident_Data_Cleaned.xlsx, which keeps all 16 fields and every source row.</p><p class="who">Led by Heba</p></div></li>
+    <li><div><h3>Logged the cleaning <span class="tool">Microsoft Excel</span></h3><p>We documented each decision in a Data Cleaning Log and Cleaning Summary sheet. Missing values were not filled in or guessed: 130,035 rows with blank severity were kept as “unknown” and left out of severity percentages.</p><p class="who">Led by Heba</p></div></li>
+    <li><div><h3>Set the scope</h3><p>We kept only traffic records (SIMPLE, LIGHT INJURY, HEAVY INJURY, DEATH INJURY), excluding 448 “not a traffic accident” rows. We limited the story to 2020–2024, because 2025 may not be complete.</p><p class="who">Led by Heba</p></div></li>
+    <li><div><h3>Estimated age</h3><p>Estimated age = accident year − birth year. Because only the birth year is recorded, this can overstate true age by up to one year. Birth-year values 0 and 1 are not real years and were excluded (147,000 rows; 27.27% of traffic SUM(TOTAL)).</p><p class="who">Led by Heba</p></div></li>
+    <li><div><h3>Chose the measure <span class="tool">Excel pivot tables</span></h3><p>We summed the TOTAL field, SUM(TOTAL), for each year, age group and severity, and reported row counts separately. SUM(TOTAL) is not a headcount of injured or dead people, and the story says so.</p><p class="who">Led by Heba</p></div></li>
+    <li><div><h3>Found the angle</h3><p>Comparing estimated ages 16–17 with all other known ages showed a large gap in the injury and death share: 38.81% vs 4.45% in 2024, and 35.86% vs 4.38% across 2020–2024.</p><p class="who">Led by Heba</p></div></li>
+    <li><div><h3>Recalculated and fact-checked <span class="tool">Microsoft Excel</span></h3><p>We re-aggregated all rows of the cleaned workbook and checked each figure in the story against a Story Fact Check sheet. Any claim about risk or cause was marked “do not claim”, and the wording about age estimates was corrected.</p><p class="who">Led by Heba</p></div></li>
+    <li><div><h3>Designed the charts <span class="tool">Datawrapper</span></h3><p>We planned three connected charts: a 2024 comparison, a five-year trend and a severity breakdown. All use one colour system (burgundy for injury and death, grey for the rest), axes start at zero, and nothing in them says “drivers” or implies cause. Pie charts were rejected because uneven slices are hard to compare.</p><p class="who">Led by Ayah</p></div></li>
+    <li><div><h3>Recorded interviews <span class="tool">Camera &amp; CapCut</span></h3><p>We filmed three original interviews about causes of accidents, teen vulnerability, awareness, family impact and the licensing age, then edited them into one video with question cards and name captions.</p><p class="who">Led by Malak</p></div></li>
+    <li><div><h3>Wrote and edited the story</h3><p>We wrote a story of about 500 words, proofread it, kept every number traceable to the supporting workbook and added the limitations in plain language.</p><p class="who">Led by Heba</p></div></li>
+    <li><div><h3>Published the website <span class="tool">HTML, CSS &amp; JavaScript</span></h3><p>The story, interactive charts, video, data diary, files and references were brought together on this page, which works on phones and computers.</p><p class="who">Led by Lara</p></div></li>
+  </ol>
+</div></div></section>
+
+<section class="sec alt" id="data"><div class="wrap"><div class="col">
+  <h2 style="margin-top:0">Data behind the story</h2>
+  <p>Key figures from the supporting analysis (SUM(TOTAL), classified severity only, estimated ages).</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Year</th><th class="n">16–17: injury &amp; death</th><th class="n">16–17: classified</th><th class="n">16–17 share</th><th class="n">Other ages share</th></tr></thead>
+    <tbody id="tb"></tbody>
+  </table></div>
+  <p class="sans" style="font-size:13px;color:var(--mute);margin-top:10px">Other ages, 2020–2024: 37,168 of 849,535 (4.38%). Ages 16–17 are 1,188 of 850,723 classified values with an estimated age (0.14%).</p>
+  <h3 class="sans" style="margin:26px 0 4px">Files</h3>
+  <p style="margin:0;font-size:16px">The chart data files are below. The supporting analysis workbook and the original and cleaned datasets (about 1 million rows each) are submitted separately; the original is also available from the <a href="https://www.data.gov.qa/explore/dataset/accident/">State of Qatar Open Data portal</a>.</p>
+  <div class="files">
+    <a class="btn" href="data/chart1_2024_comparison.csv">Chart 1 data (.csv)</a>
+    <a class="btn" href="data/chart2_trend_2020_2024.csv">Chart 2 data (.csv)</a>
+    <a class="btn" href="data/chart3_severity_distribution.csv">Chart 3 data (.csv)</a>
+  </div>
+</div></div></section>
+
+<section class="sec" id="team"><div class="wrap"><div class="col">
+  <h2 style="margin-top:0">The team</h2>
+  <div class="scroll"><table class="stk">
+    <thead><tr><th>Member</th><th>Student ID</th><th>Responsibilities</th></tr></thead>
+    <tbody>
+      <tr><td><b>Heba Abdrabbo</b></td><td>60309796</td><td><b>Heba – Story &amp; Data Lead</b><br>Responsible for selecting, organizing, cleaning, and analyzing the dataset. Identifies key findings, trends, and patterns and uses the data to develop and write the 500-word news story, including the headline and byline.</td></tr>
+      <tr><td><b>Malak Alawam</b></td><td>60310389</td><td><b>Malak – Research, Investigation &amp; Interview Lead</b><br>Responsible for conducting background research and investigation, identifying relevant sources, conducting original interviews, collecting important quotes and information, and preparing interview details and APA references. Collaborated with Member 4 on research organization and integrating interview findings into the project website.</td></tr>
+      <tr><td><b>Ayah El Shoubaki</b></td><td>60307462</td><td><b>Ayah – Data Visualization &amp; Design Lead</b><br>Responsible for creating at least three data visualizations, including one interactive visualization. Ensures that all graphics accurately represent the data, support the story’s main narrative, and include clear labels and captions.</td></tr>
+      <tr><td><b>Lara Alsayed</b></td><td>60306159</td><td><b>Lara – Website, Integration &amp; Final Submission Lead</b><br>Responsible for creating and managing the project website/blog, organizing and integrating the news story, visualizations, interviews, and references, and preparing the final submission. Collaborated with Member 2 on organizing research materials, adding interview information, and ensuring that all content was properly presented on the website.</td></tr>
+    </tbody>
+  </table></div>
+  <h2>Tools we used</h2>
+  <div class="scroll"><table class="stk">
+    <thead><tr><th>Tool</th><th>How we used it</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td><b>State of Qatar Open Data portal</b></td><td>Downloaded the Ministry of Interior Accident dataset.</td><td>Official, public source of national traffic records.</td></tr>
+      <tr><td><b>Microsoft Excel</b></td><td>Cleaning copy, cleaning log, pivot tables, supporting analysis and fact-check sheets.</td><td>Handles the million-row file and keeps every step documented.</td></tr>
+      <tr><td><b>Datawrapper</b></td><td>Designed the three charts, captions, source lines and tooltips.</td><td>Clean, accessible newsroom charts with built-in interactivity.</td></tr>
+      <tr><td><b>Camera and CapCut</b></td><td>Filmed the interviews, then edited them in CapCut, adding question cards and name captions.</td><td>Lets readers see and hear the interviewees directly.</td></tr>
+      <tr><td><b>HTML, CSS and JavaScript</b></td><td>Built this page and its interactive charts.</td><td>One page that works on phones and computers, with hover and tap tooltips.</td></tr>
+    </tbody>
+  </table></div>
+</div></div></section>
+
+<section class="sec alt" id="references"><div class="wrap"><div class="col refs">
+  <h2 style="margin-top:0">References</h2>
+  <p>Ministry of Interior. (n.d.). <i>Accident</i> [Data set]. State of Qatar Open Data. https://www.data.gov.qa/explore/dataset/accident/</p>
+  <p>State of Qatar Open Data. (n.d.). <i>Accident: Dataset information</i>. https://www.data.gov.qa/explore/dataset/accident/information/</p>
+  <p style="text-indent:0;padding:0;font-size:15px;color:var(--mute)">Interviews with Fatima Mohamed (November 26, 2026), Reem Mohamed (November 27, 2026) and Aldana Ahmed (November 27, 2026) are original personal communications conducted by the group. Following APA style, they are cited in the text only and are not listed in the reference list.</p>
+</div></div></section>
+</main>
+
+<footer><div class="wrap">DCMP 3020 Data Journalism · Group project by Heba Abdrabbo, Malak Alawam, Ayah El Shoubaki and Lara Alsayed · Data: Ministry of Interior, State of Qatar Open Data; team analysis.</div></footer>
+
+<script>
+{
+const yrs=[
+ {y:2020,a:30.69,o:3.68,n:58,d:189},{y:2021,a:32.76,o:4.17,n:96,d:293},{y:2022,a:36.56,o:4.78,n:102,d:279},
+ {y:2023,a:40.71,o:4.57,n:92,d:226},{y:2024,a:38.81,o:4.45,n:78,d:201}];
+const fmt=n=>n.toLocaleString('en-US');
+// hero grids
+const fill=(id,k)=>{document.getElementById(id).innerHTML=Array.from({length:100},(_,i)=>`<i class="${i<k?'on':''}"></i>`).join('')};
+fill('g1',39);fill('g2',4);
+// tooltip helper
+const tipAt=(tip,box,html,x,y)=>{tip.innerHTML=html;tip.classList.add('show');const bw=box.clientWidth,tw=tip.offsetWidth;tip.style.left=Math.max(0,Math.min(bw-tw,x-tw/2))+'px';tip.style.top=(y-tip.offsetHeight-10)+'px'};
+const hide=t=>t.classList.remove('show');
+// chart 1
+const c1=document.getElementById('c1'),t1=document.getElementById('t1');
+const rows1=[{g:'Ages 16–17',p:38.81,n:78,d:201,s:123},{g:'All other estimated ages',p:4.45,n:8532,d:191867,s:183335}];
+c1.insertAdjacentHTML('beforeend',rows1.map((r,i)=>`<div class="srow"><div>${r.g}${r.p>8?"":` <b style="color:var(--red)">(${r.p.toFixed(2)}%)</b>`}</div><div class="stack">
+<div tabindex="0" data-i="${i}" data-k="a" style="width:${r.p}%;background:var(--red);color:#fff">${r.p>8?r.p.toFixed(2):""}</div>
+<div tabindex="0" data-i="${i}" data-k="b" style="width:${100-r.p}%;background:var(--grey);color:var(--ink)">${(100-r.p).toFixed(2)}</div></div></div>`).join(''));
+c1.querySelectorAll('.stack div').forEach(el=>{
+ const show=()=>{const r=rows1[el.dataset.i],a=el.dataset.k==='a';const b=el.getBoundingClientRect(),cb=c1.getBoundingClientRect();
+  tipAt(t1,c1,`<b>${r.g}, 2024</b><br>${a?'Injury and death':'Simple accidents'}: ${(a?r.p:100-r.p).toFixed(2)}%<br>${fmt(a?r.n:r.s)} of ${fmt(r.d)} classified values`,b.left-cb.left+b.width/2,b.top-cb.top)};
+ el.addEventListener('mouseenter',show);el.addEventListener('focus',show);el.addEventListener('click',show);
+ el.addEventListener('mouseleave',()=>hide(t1));el.addEventListener('blur',()=>hide(t1));});
+// chart 3
+const c3=document.getElementById('c3'),t3=document.getElementById('t3');
+const sev=[{s:'Light injury',v:361,p:84.7},{s:'Heavy injury',v:41,p:9.6},{s:'Death injury',v:24,p:5.6}];
+c3.insertAdjacentHTML('beforeend',sev.map((r,i)=>`<div class="hbar"><div>${r.s}</div><div class="v"><div class="b" tabindex="0" data-i="${i}" style="width:${r.v/361*85}%"></div><em>${r.v}</em></div></div>`).join('')+'<p class="sans" style="font-size:13px;color:var(--mute);margin:4px 0 0">Total: 426 injury and death classifications</p>');
+c3.querySelectorAll('.b').forEach(el=>{
+ const show=()=>{const r=sev[el.dataset.i];const b=el.getBoundingClientRect(),cb=c3.getBoundingClientRect();
+  tipAt(t3,c3,`<b>${r.s}</b><br>${r.v} classified values<br>${r.p}% of 426`,b.left-cb.left+b.width/2,b.top-cb.top)};
+ el.addEventListener('mouseenter',show);el.addEventListener('focus',show);el.addEventListener('click',show);
+ el.addEventListener('mouseleave',()=>hide(t3));el.addEventListener('blur',()=>hide(t3));});
+// chart 2
+const s2=document.getElementById('s2'),box2=document.getElementById('c2'),t2=document.getElementById('t2');
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim()||'#888';
+let geo=null;
+const draw2=()=>{
+ const W=s2.clientWidth,H=s2.clientHeight,sm=W<520;
+ const m={l:34,r:sm?20:96,t:16,b:30},iw=W-m.l-m.r,ih=H-m.t-m.b;
+ const x=i=>m.l+iw*i/(yrs.length-1),y=v=>m.t+ih*(1-v/45);
+ let g='';
+ for(let v=0;v<=40;v+=10)g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)" font-family="Libre Franklin, Arial, sans-serif">${v}${v===40?'%':''}</text>`;
+ yrs.forEach((d,i)=>g+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--mute)" font-family="Libre Franklin, Arial, sans-serif">${sm?"'"+String(d.y).slice(2):d.y}</text>`);
+ const path=k=>yrs.map((d,i)=>(i?'L':'M')+x(i)+','+y(d[k])).join('');
+ g+=`<path d="${path('o')}" fill="none" stroke="var(--slate)" stroke-width="2.5"/><path d="${path('a')}" fill="none" stroke="var(--red)" stroke-width="3.5"/>`;
+ yrs.forEach((d,i)=>g+=`<circle cx="${x(i)}" cy="${y(d.o)}" r="4" fill="var(--slate)"/><circle cx="${x(i)}" cy="${y(d.a)}" r="5" fill="var(--red)"/>`);
+ g+=`<text x="${x(3)}" y="${y(40.71)-12}" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--red)" font-family="Libre Franklin, Arial, sans-serif">Peak 40.71%</text>`;
+ if(!sm){g+=`<text x="${W-m.r+10}" y="${y(38.81)+4}" font-size="13" font-weight="700" fill="var(--red)" font-family="Libre Franklin, Arial, sans-serif">Ages 16–17</text><text x="${W-m.r+10}" y="${y(4.45)+4}" font-size="13" font-weight="700" fill="var(--slate)" font-family="Libre Franklin, Arial, sans-serif">Other ages</text>`}
+ g+=`<line id="hx" y1="${m.t}" y2="${m.t+ih}" stroke="var(--ink)" stroke-dasharray="3 3" opacity="0"/>`;
+ g+=yrs.map((d,i)=>`<rect data-i="${i}" x="${x(i)-iw/8}" y="${m.t}" width="${iw/4}" height="${ih}" fill="transparent" style="cursor:pointer"/>`).join('');
+ s2.innerHTML=g;geo={x,y};
+ s2.querySelectorAll('rect').forEach(r=>{
+  const show=()=>{const d=yrs[r.dataset.i],cx=x(+r.dataset.i);const hx=s2.querySelector('#hx');hx.setAttribute('x1',cx);hx.setAttribute('x2',cx);hx.setAttribute('opacity','.5');
+   tipAt(t2,box2,`<b>${d.y}</b><br>Ages 16–17: ${d.a.toFixed(2)}% (${d.n} of ${d.d})<br>All other estimated ages: ${d.o.toFixed(2)}%`,cx,y(d.a))};
+  r.addEventListener('mouseenter',show);r.addEventListener('click',show);
+  r.addEventListener('mouseleave',()=>{hide(t2);const hx=s2.querySelector('#hx');hx&&hx.setAttribute('opacity','0')});});
+};
+const ro2=new ResizeObserver(draw2);ro2.observe(s2);
+// table
+document.getElementById('tb').innerHTML=yrs.map(d=>`<tr><td>${d.y}</td><td class="n">${d.n}</td><td class="n">${d.d}</td><td class="n">${d.a.toFixed(2)}%</td><td class="n">${d.o.toFixed(2)}%</td></tr>`).join('')+`<tr><td><b>2020–2024</b></td><td class="n"><b>426</b></td><td class="n"><b>1,188</b></td><td class="n"><b>35.86%</b></td><td class="n"><b>4.38%</b></td></tr>`;
+document.addEventListener('click',e=>{if(!e.target.closest('#c1,#c2,#c3'))[t1,t2,t3].forEach(hide)});
+}
+</script>
+</body>
+</html>
